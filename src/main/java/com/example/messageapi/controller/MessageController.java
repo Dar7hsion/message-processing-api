@@ -1,7 +1,7 @@
 package com.example.messageapi.controller;
 import org.springframework.web.bind.annotation.RestController;
 import com.example.messageapi.service.MessageService;
-
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -11,7 +11,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-
 import org.springframework.http.ResponseEntity;
 import com.example.messageapi.entity.Message;
 /*
@@ -63,7 +62,7 @@ public class MessageController {
 	
 	// Handles incoming POST requests to /messages
 	@PostMapping("/messages")
-	public ResponseEntity<Message> createMessage(@RequestBody Message message) {
+	public ResponseEntity<Message> createMessage(@Valid @RequestBody Message message) {
 
 	    // Passes the incoming Message object to the service
 	    Message savedMessage = messageService.saveMessage(message);

@@ -1,6 +1,7 @@
 package com.example.messageapi.entity;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -56,9 +57,11 @@ public class Message {
 	// name: The name of the database column
 	// nullable: Whether the column accepts NULL values (false = not allowed)
 	// unique: Whether duplicate values are allowed (true = not allowed)
+	@NotBlank
 	private String messageId;
 	
 	// Stores the healthcare message type (ADT, ORM, ORU, SIU, etc.)
+	@NotBlank
 	private String messageType;
 	
 	// Tracks the current processing state of the healthcare message
@@ -72,6 +75,7 @@ public class Message {
 	// nullable: Whether NULL values are allowed (false = not allowed)
 	// columnDefinition: Specifies the database-specific column type
 	// TEXT: PostgreSQL variable-length text type that can store large amounts of text without a declared length limit
+	@NotBlank
 	private String payload;
 	
 	// Identifies the system or facility that originated the message
@@ -79,6 +83,7 @@ public class Message {
 	@Column(name = "source", nullable = false)
 	// name: Database column name
 	// nullable: Whether NULL values are allowed (false = not allowed)
+	@NotBlank
 	private String source;
 	
 	// Records when the message was received
